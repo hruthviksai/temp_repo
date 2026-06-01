@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Employee List</title>
+    <link rel="stylesheet" href="../static/style.css" data-th-href="@{/style.css}"/>
+</head>
+<body>
+<h2>Employees</h2>
+
+<!-- Filter form -->
+<form action="#" data-th-action="@{/ui/employees/filter}" method="get">
+    <label for="dateFilter">Joining Date:</label>
+    <input id="dateFilter" type="date" name="date"/>
+    <button type="submit">Filter by Date</button>
+</form>
+
+<!-- Table of employees -->
+<table>
+    <tr><th>Name</th><th>Email</th><th>Department</th><th>Role</th><th>Joining Date</th></tr>
+    <tr data-th-each="emp : ${employees}">
+        <td data-th-text="${emp.name}"></td>
+        <td data-th-text="${emp.email}"></td>
+        <td data-th-text="${emp.department}"></td>
+        <td data-th-text="${emp.role}"></td>
+        <td data-th-text="${emp.joiningDate}"></td>
+    </tr>
+</table>
+
+<a href="#" data-th-href="@{/ui/employees/add}">Add Employee</a>
+</body>
+</html>

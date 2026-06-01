@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Add Employee</title>
+    <link rel="stylesheet" href="../static/style.css" data-th-href="@{/style.css}"/>
+</head>
+<body>
+<h2>Add Employee</h2>
+
+<form action="#" data-th-action="@{/ui/employees/add}" data-th-object="${employee}" method="post">
+    <label for="name">Name:</label><input id="name" type="text" data-th-field="*{name}"/><br/>
+    <label for="email">Email:</label><input id="email" type="email" data-th-field="*{email}"/><br/>
+    <label for="department">Department:</label><input id="department" type="text" data-th-field="*{department}"/><br/>
+    <label for="role">Role:</label><input id="role" type="text" data-th-field="*{role}"/><br/>
+    <label for="joiningDate">Joining Date:</label><input id="joiningDate" type="date" data-th-field="*{joiningDate}"/><br/>
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>
